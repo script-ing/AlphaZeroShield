@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AlphaZero Shield :| V3 ENTERPRISE</title>
+  <title>Aegis-SOC :| V3 ENTERPRISE</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
   
@@ -17,7 +17,7 @@
 
   <header class="terminal-header">
     <div class="header-segment">
-      <span class="blinking-cursor">_</span>ALPHAZERO_SHIELD_v3.0.0_ENTERPRISE
+      <span class="blinking-cursor">_</span>AEGIS_SOC_v3.1.0_ENTERPRISE
     </div>
     <div class="header-segment txt-right blink-slow" style="color: var(--term-dim);">
       [ DEV: SCRIPT_ING ] &nbsp;&nbsp;&nbsp; [ CORE: ACTIVE ]
@@ -93,6 +93,13 @@
         </div>
       </section>
 
+      <section class="panel history-panel" style="grid-column: span 2;">
+        <div class="panel-header">:: THREAT_HISTORY_DATABASE (IndexedDB) ::</div>
+        <div class="panel-body" id="disp-history">
+          <div style="color: var(--term-dim);">[ DB_SYNC_PENDING ]</div>
+        </div>
+      </section>
+
       <section class="panel export-panel" style="grid-column: span 2;">
         <div class="panel-header">:: OPERATIONS_CONFIG ::</div>
         <div class="panel-body" style="display:flex; justify-content:space-between; align-items:center;">
@@ -107,6 +114,7 @@
   
   <script src="src/ui/logger.js"></script>
   <script src="src/ui/renderer.js"></script>
+  <script src="src/core/database.js"></script>
   <script src="src/core/heuristics.js"></script>
   <script src="src/core/network.js"></script>
   <script src="src/main.js"></script>

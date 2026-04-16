@@ -16,6 +16,7 @@ const UI = {
 };
 
 function init() {
+  window.DBEngine.init();
   const vtConfig = localStorage.getItem('cfg_vt');
   const abuseConfig = localStorage.getItem('cfg_abuse');
   if (vtConfig) document.getElementById('cfg-vt').value = vtConfig;
@@ -79,6 +80,7 @@ async function executeScan() {
     await new Promise(r => setTimeout(r, 500));
 
     window.DOMRenderer.updateFinalScore(STATE);
+    window.DBEngine.saveScan(STATE);
     window.SystemLogger.log('Scan sequence complete.', 'info');
   } catch(e) {
     window.SystemLogger.log(`CRITICAL FAULT: ${e.message}`, 'err');
@@ -92,7 +94,7 @@ function exportDossier() {
   if(!STATE.target) return;
   const content = `
 =============================================
-ALPHAZERO SHIELD :| INTELLIGENCE DOSSIER (V3)
+AEGIS-SOC :| INTELLIGENCE DOSSIER (V3)
 =============================================
 TARGET: ${STATE.target}
 TIMESTAMP: ${new Date().toISOString()}
