@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AlphaZero Shield :| V3 ENTERPRISE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+</head>
+<body>
+  <div class="crt-overlay"></div>
+  <div class="scanlines"></div>
+
+  <header class="terminal-header">
+    <div class="header-segment">
+      <span class="blinking-cursor">_</span>ALPHAZERO_SHIELD_v3.0.0_ENTERPRISE
+    </div>
+    <div class="header-segment txt-right blink-slow" style="color: var(--term-dim);">
+      [ DEV: SCRIPT_ING ] &nbsp;&nbsp;&nbsp; [ CORE: ACTIVE ]
+    </div>
+  </header>
+
+  <main class="grid-layout">
+    
+    <section class="panel command-panel">
+      <div class="panel-header">:: COMMAND_INPUT ::</div>
+      <div class="panel-body">
+        <label class="prompt-label">SYSTEM_PROMPT></label>
+        <div class="input-group">
+          <input type="text" id="target-input" spellcheck="false" autocomplete="off" placeholder="AWAITING TARGET (IP / DOMAIN / URL)...">
+          <button id="btn-execute">[ EXECUTE_SCAN ]</button>
+        </div>
+        <div class="quick-targets" id="quick-targets">
+          <button class="qt-btn" data-target="185.220.101.45">Load Tor Exit Node</button>
+          <button class="qt-btn" data-target="xn--80ak6aa92e.com">Load Punycode Phish</button>
+          <button class="qt-btn" data-target="http://192.168.0.1%00.com/auth">Load Null Byte URL</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="main-content-grid">
+      
+      <section class="panel console-panel" id="console-output">
+        <div class="panel-header">:: SYSTEM_LOGS ::</div>
+        <div class="panel-body term-logs" id="sys-logs">
+          <div class="log-line">AlphaZero Core Initialized.</div>
+          <div class="log-line">Modules Loaded: Heuristic, Geoint, VT, AbuseIPDB.</div>
+          <div class="log-line">Waiting for target specification...</div>
+        </div>
+      </section>
+
+      <section class="panel traceroute-panel">
+        <div class="panel-header">:: TRACE_ROUTE_SIMULATOR ::</div>
+        <div class="panel-body" id="disp-traceroute">
+          <div style="color: var(--term-dim);">[ AWAITING EXECUTION ]</div>
+        </div>
+      </section>
+
+      <section class="panel score-panel" style="grid-column: span 2;">
+        <div class="panel-header">:: OVERALL_THREAT_ASSESSMENT ::</div>
+        <div class="panel-body flex-center" id="assessment-container">
+          <div class="target-display" id="disp-target">TARGET_HERE</div>
+          <div class="ascii-bar-container">
+            <div class="threat-label">CRITICALITY LEVEL: <span id="disp-level">---</span></div>
+            <div class="ascii-bar" id="disp-bar">[--------------------------------------------------] 0%</div>
+          </div>
+          <div class="score-breakdown" id="disp-breakdown"></div>
+        </div>
+      </section>
+
+      <section class="panel ind-panel">
+        <div class="panel-header">:: DETECTED_ANOMALIES ::</div>
+        <div class="panel-body" id="disp-indicators">
+          <div style="color: var(--term-dim);">[ NO ANOMALIES LOGGED ]</div>
+        </div>
+      </section>
+
+      <section class="panel hex-panel">
+        <div class="panel-header">:: RAW_MEMORY_DUMP (HEX) ::</div>
+        <div class="panel-body hex-dump" id="disp-hexdump">
+          <div style="color: var(--term-dim);">[ AWAITING ROUTING HEADER ]</div>
+        </div>
+      </section>
+
+      <section class="panel geo-panel">
+        <div class="panel-header">:: TARGET_METADATA & GEOINT ::</div>
+        <div class="panel-body" id="disp-geo">
+          <div style="color: var(--term-dim);">[ UNKNOWN ORIGIN ]</div>
+        </div>
+      </section>
+
+      <section class="panel export-panel" style="grid-column: span 2;">
+        <div class="panel-header">:: OPERATIONS_CONFIG ::</div>
+        <div class="panel-body" style="display:flex; justify-content:space-between; align-items:center;">
+          <div><label class="prompt-label">VT_KEY: </label><input type="password" id="cfg-vt" class="cfg-input" placeholder="[OPTIONAL]"></div>
+          <div><label class="prompt-label">ABUSEIP_KEY: </label><input type="password" id="cfg-abuse" class="cfg-input" placeholder="[OPTIONAL]"></div>
+          <button id="btn-report">[ EXPORT_DOSSIER.TXT ]</button>
+        </div>
+      </section>
+
+    </div>
+  </main>
+  
+  <script src="src/ui/logger.js"></script>
+  <script src="src/ui/renderer.js"></script>
+  <script src="src/core/heuristics.js"></script>
+  <script src="src/core/network.js"></script>
+  <script src="src/main.js"></script>
+</body>
+</html>
