@@ -79,6 +79,7 @@ async function executeScan() {
     window.SystemLogger.log('Aggregating threat vectors via isolated sandbox...', 'warn');
     await new Promise(r => setTimeout(r, 500));
 
+    STATE.hScore = Math.min(STATE.hScore, 40); // Cap it in case network API bumped it
     window.DOMRenderer.updateFinalScore(STATE);
     window.DBEngine.saveScan(STATE);
     window.SystemLogger.log('Scan sequence complete.', 'info');
